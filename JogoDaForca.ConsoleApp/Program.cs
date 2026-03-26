@@ -1,2 +1,15 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+﻿using System.Diagnostics;
+
+string palavraSecreta = "ABACATE";
+
+bool jogadorAcertou = false;
+
+while (!jogadorAcertou)
+{
+    Console.Write("Digite uma letra: ");
+    char letra = Convert.ToChar(Console.ReadLine());
+
+    Console.WriteLine(letra);
+    Console.ReadLine();
+}
+
