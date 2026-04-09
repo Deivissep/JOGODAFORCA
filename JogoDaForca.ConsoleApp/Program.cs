@@ -1,40 +1,194 @@
-﻿using System.ComponentModel.Design;
-using System.Diagnostics;
+﻿using System;
+using System.Security.Cryptography;
 
-string palavraSecreta = "ABACATE";
-
-char[] letrasCorretas = new char[7];
-
-for (int contadorLetras = 0; contadorLetras < 7; contadorLetras++)
+namespace Jogo_Forca
 {
-    letrasCorretas[contadorLetras] = '_';
-    Console.Write(letrasCorretas[contadorLetras]);
-}
-
-
-Console.ReadLine();
-
-bool jogadorAcertou = false;
-
-while (!jogadorAcertou)
-{
-    Console.Clear();
-    Console.Write("Digite uma letra: ");
-    char letra = Convert.ToChar(Console.ReadLine());
-
-    for (int contadorPalavraSecreta = 0; contadorPalavraSecreta < palavraSecreta.Length; contadorPalavraSecreta++)
+    class Program
     {
-
-
-        char letraSecretaAtual = palavraSecreta[contadorPalavraSecreta];
-
-
-        if (chute == letraSecretaAtual)
+        static void Main(string[] args)
         {
-            letrasCorretas[contadorPalavraSecreta] = chute;
+
+            while (true)
+            {
+                string[] palavras = [
+                    "ABACATE", "ABACAXI", "ACEROLA", "ACAI", "ARACA",
+                "BACABA", "BACURI", "BANANA", "CAJA", "CAJU",
+                "CARAMBOLA", "CUPUACU", "GRAVIOLA", "GOIABA", "JABUTICABA",
+                "JENIPAPO", "MACA", "MANGABA", "MANGA", "MARACUJA",
+                "MURICI", "PEQUI", "PITANGA", "PITAYA", "SAPOTI",
+                "TANGERINA", "UMBU", "UVA", "UVAIA"
+                ];
+
+                int indiceAleatorio = RandomNumberGenerator.GetInt32(palavras.Length);
+                string palavraSecreta = palavras[indiceAleatorio];
+                char[] letrasCorretas = new char[palavraSecreta.Length];
+
+                for (int i = 0; i < palavraSecreta.Length; i++)
+                {
+                    letrasCorretas[i] = '_';
+                }
+
+                int contadorErros = 0;
+                bool jogadorAcertou = false;
+                bool jogadorPerdeu = false;
+
+                while (!jogadorAcertou && !jogadorPerdeu)
+                {
+                    Console.Clear();
+
+                    Console.ForegroundColor = ConsoleColor.DarkGreen;
+                    Console.WriteLine("=================================================");
+                    Console.WriteLine("                 JOGO DA FORCA                   ");
+                    Console.WriteLine("=================================================");
+                    Console.ResetColor();
+
+                    if (contadorErros >= 4) Console.ForegroundColor = ConsoleColor.Red;
+                    else Console.ForegroundColor = ConsoleColor.Yellow;
+
+                    Console.WriteLine($"Erros cometidos: {contadorErros}/6");
+                    Console.ResetColor();
+
+                    Console.ForegroundColor = ConsoleColor.DarkGray;
+                    switch (contadorErros)
+                    {
+                        case 0:
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                        case 1:
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |         O        ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                        case 2:
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |         O        ");
+                            Console.WriteLine(@" |         |        ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                        case 3:
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |         O        ");
+                            Console.WriteLine(@" |        /|        ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                        case 4:
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |         O        ");
+                            Console.WriteLine(@" |        /|\       ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                        case 5:
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |         O        ");
+                            Console.WriteLine(@" |        /|\       ");
+                            Console.WriteLine(@" |        /         ");
+                            Console.WriteLine(@" |                  ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                        case 6:
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine(@" ___________        ");
+                            Console.WriteLine(@" |/        |        ");
+                            Console.WriteLine(@" |         O        ");
+                            Console.WriteLine(@" |        /|\       ");
+                            Console.WriteLine(@" |        / \       ");
+                            Console.WriteLine(@" |      MORTO!      ");
+                            Console.WriteLine(@"_|____              ");
+                            break;
+                    }
+                    Console.ResetColor();
+
+                    Console.WriteLine();
+                    Console.Write("Palavra: ");
+                    Console.ForegroundColor = ConsoleColor.DarkGreen;
+                    for (int i = 0; i < palavraSecreta.Length; i++)
+                    {
+                        Console.Write(letrasCorretas[i] + " ");
+                    }
+                    Console.ResetColor();
+                    Console.WriteLine("\n");
+
+                    string letrasCorretasCompletas = new string(letrasCorretas);
+
+                    if (palavraSecreta == letrasCorretasCompletas)
+                    {
+                        jogadorAcertou = true;
+                        break;
+                    }
+
+                    if (contadorErros >= 6)
+                    {
+                        jogadorPerdeu = true;
+                        break;
+                    }
+
+                    Console.Write("Digite uma letra: ");
+                    string entrada = Console.ReadLine().ToUpper();
+
+                    if (string.IsNullOrWhiteSpace(entrada)) continue;
+
+                    char chute = entrada[0];
+                    bool letraFoiEncontrada = false;
+
+                    for (int i = 0; i < palavraSecreta.Length; i++)
+                    {
+                        if (chute == palavraSecreta[i])
+                        {
+                            letrasCorretas[i] = chute;
+                            letraFoiEncontrada = true;
+                        }
+                    }
+
+                    if (!letraFoiEncontrada)
+                    {
+                        contadorErros++;
+                    }
+                }
+
+                Console.WriteLine("=================================================");
+                if (jogadorAcertou)
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("PARABÉNS! VOCÊ ACERTOU A PALAVRA SECRETA!");
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine($"QUE PENA, TENTE OUTRA VEZ!");
+                    Console.WriteLine($"A palavra correta era: {palavraSecreta}");
+                }
+                Console.ResetColor();
+
+                Console.WriteLine("=================================================");
+                Console.Write("Digite C para Continuar ou S para Sair!");
+                char opcao = Console.ReadKey().KeyChar;
+
+                if (char.ToUpper(opcao) == 'S')
+                {
+                    Console.WriteLine("\nObrigado por jogar! Até a próxima!");
+                    break;
+                }
+            }
         }
     }
-
-    Console.ReadLine();
 }
-
