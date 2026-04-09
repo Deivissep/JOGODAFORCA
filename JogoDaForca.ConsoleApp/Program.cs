@@ -16,7 +16,7 @@ namespace Jogo_Forca
                 "CARAMBOLA", "CUPUACU", "GRAVIOLA", "GOIABA", "JABUTICABA",
                 "JENIPAPO", "MACA", "MANGABA", "MANGA", "MARACUJA",
                 "MURICI", "PEQUI", "PITANGA", "PITAYA", "SAPOTI",
-                "TANGERINA", "UMBU", "UVA", "UVAIA"
+                "TANGERINA", "UMBU", "UVA", "UVAIA", "TOMATE", "LARANJA","KIWI"
                 ];
 
                 int indiceAleatorio = RandomNumberGenerator.GetInt32(palavras.Length);
